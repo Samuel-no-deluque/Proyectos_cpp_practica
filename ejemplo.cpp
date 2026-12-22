@@ -1,7 +1,18 @@
 #include <iostream>
-using namespace std;
+#include <string>
+#include <functional>
 
-int main() {
-    cout << "Hello, World!" << endl;
+void say_hello(std::string name) noexcept
+{
+    std::cout<< "Hello " << name << "\n";
+}
+
+
+int main()
+{
+    std::function<void(std::string)> func = say_hello;
+    func("Samuel");
+    //say_hello();
+
     return 0;
 }
