@@ -1,33 +1,45 @@
 #include <iostream>
 #include <string>
 #include <functional>
-#include <vector>
-#include <algorithm>
+#include <map>
 
-void say_hello(std::string name) noexcept
-{
-    std::cout<< "Hello " << name << "\n";
-}
+struct Character {
+    std::string name_{"None " };
+};
 
-void invoke(std::function<void(std::string)> func) noexcept
-{
-    func("Samuel");
-}
+class EventSystem{
+public:
+    void bind_action(Character * character, std::function<void(Character *)> action) noexcept
+    {
+        actions_.insert(std::pair(character, action));
+    }
 
-void print_number(int number) noexcept
+    void dispatch() noexcept
+    {
+        for (auto& [character, action] : actions_){
+            action(character);
+        }
+    }
+private:
+    std::map<Character *, std::function<void(Character *)>> actions_{};
+};
+
+void print_character(Character* character) noexcept
 {
-    number *= 2;
-    std:: cout<< "Number is: " << number << "\n";
+    std::cout << "Character name is: " << character->name_ << "\n";
 }
 
 int main()
 {
+    Character player{"Samuel"};
+    Character enemy{"grillo"};
+
+    EventSystem event_system{};
+    event_system.bind_action(&player, print_character);
+    event_system.bind_action(&enemy, print_character);
     
-    invoke(say_hello);
 
-    std::vector numbers{1, 2, 3, 4, 5};
-
-    std::for_each(numbers.begin(), numbers.end(), print_number);
+    event_system.dispatch();
 
     return 0;
 }
