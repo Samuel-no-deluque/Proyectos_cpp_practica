@@ -11,6 +11,10 @@ struct Character {
     {
     std::cout << "Character name is: " << character -> name_ << "\n";
     }
+    void print_name() noexcept
+    {
+        std::cout << "Name is: " << this -> name_ << "\n";
+    }
 };
 
 class EventSystem{
@@ -40,9 +44,10 @@ int main()
     EventSystem event_system{};
     event_system.bind_action(&player, &Character::print_character);
     event_system.bind_action(&enemy, &Character::print_character);
-    event_system.bind_action(&nube, [](Character * character)
+    event_system.bind_action(&nube, [&nube](Character * character)
     {
-        std::cout << "Cat name is: " << character->name_ << "\n";
+        Character::print_character(&nube);
+        nube.print_name();
     });
 
     event_system.dispatch();
