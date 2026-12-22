@@ -24,7 +24,7 @@ private:
     std::map<Character *, std::function<void(Character *)>> actions_{};
 };
 
-void print_character(Character* character) noexcept
+static void print_character(Character* character) noexcept
 {
     std::cout << "Character name is: " << character->name_ << "\n";
 }
@@ -33,11 +33,15 @@ int main()
 {
     Character player{"Samuel"};
     Character enemy{"grillo"};
+    Character nube{ "nube" };
 
     EventSystem event_system{};
     event_system.bind_action(&player, print_character);
     event_system.bind_action(&enemy, print_character);
-    
+    event_system.bind_action(&nube, [](Character * character)
+    {
+        std::cout << "Cat name is: " << character->name_ << "\n";
+    });
 
     event_system.dispatch();
 
