@@ -7,12 +7,15 @@ void say_hello(std::string name) noexcept
     std::cout<< "Hello " << name << "\n";
 }
 
+void invoke(std::function<void(std::string)> func) noexcept
+{
+    func("Samuel");
+}
 
 int main()
 {
-    std::function<void(std::string)> func = say_hello;
-    func("Samuel");
-    //say_hello();
+    
+    invoke(say_hello);
 
     return 0;
 }
