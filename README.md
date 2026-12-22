@@ -1,5 +1,5 @@
 # Proyectos_cpp_practica
->Voy a utilizar este repo para practicar c++
+>Se supone que este repo es para c++, pero el curso es bastante avanzado para lo que yo se del lenguaje, por ende lo voy a pausar.
 
 ## Punteros a funcion y delegados
 `noexcept`: se evita el lanzamiento de exepciones.
