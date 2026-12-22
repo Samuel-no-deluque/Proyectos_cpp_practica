@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <string>
 #include <functional>
@@ -5,6 +6,11 @@
 
 struct Character {
     std::string name_{"None " };
+
+    static void print_character(Character *character) noexcept
+    {
+    std::cout << "Character name is: " << character -> name_ << "\n";
+    }
 };
 
 class EventSystem{
@@ -24,10 +30,6 @@ private:
     std::map<Character *, std::function<void(Character *)>> actions_{};
 };
 
-static void print_character(Character* character) noexcept
-{
-    std::cout << "Character name is: " << character->name_ << "\n";
-}
 
 int main()
 {
@@ -36,8 +38,8 @@ int main()
     Character nube{ "nube" };
 
     EventSystem event_system{};
-    event_system.bind_action(&player, print_character);
-    event_system.bind_action(&enemy, print_character);
+    event_system.bind_action(&player, &Character::print_character);
+    event_system.bind_action(&enemy, &Character::print_character);
     event_system.bind_action(&nube, [](Character * character)
     {
         std::cout << "Cat name is: " << character->name_ << "\n";
